@@ -1,0 +1,36 @@
+{
+  "assessment": "WorkLog Settlement System",
+  "endpoints": [
+    {
+      "endpoint": "GET /worklogs/",
+      "description": "List all worklogs with counts",
+      "status_code": 401,
+      "response_sample": {
+        "detail": "Not authenticated"
+      }
+    },
+    {
+      "endpoint": "GET /worklogs/",
+      "query_params": {
+        "remittanceStatus": "UNREMITTED"
+      },
+      "description": "List worklogs filtered by UNREMITTED status",
+      "status_code": 401,
+      "response_sample": {
+        "detail": "Not authenticated"
+      }
+    },
+    {
+      "endpoint": "POST /worklogs/generate-remittances",
+      "query_params": {
+        "period_start": "2025-12-28",
+        "period_end": "2026-01-27"
+      },
+      "description": "Generate remittances for all users in the given period (superuser only)",
+      "status_code": 401,
+      "response_sample": {
+        "error": "{\"detail\":\"Not authenticated\"}"
+      }
+    }
+  ]
+}

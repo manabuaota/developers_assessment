@@ -1,0 +1,56 @@
+// DBML schema for WorkLog Settlement System
+
+Table user {
+  id uuid [pk]
+  email varchar
+}
+
+Table worklog {
+  id uuid [pk]
+  user_id uuid [not null]
+  title varchar
+  description text
+  status varchar [note: "REMITTED or UNREMITTED"]
+  amount numeric(12,2) [default: 0]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table time_segment {
+  id uuid [pk]
+  worklog_id uuid [not null]
+  start timestamptz
+  end timestamptz
+  duration_seconds int
+  amount numeric(12,2) [default: 0]
+  created_at timestamp
+}
+
+Table adjustment {
+  id uuid [pk]
+  worklog_id uuid [not null]
+  remittance_id uuid
+  amount numeric(12,2) [note: "positive or negative adjustment"]
+  reason text
+  created_at timestamp
+  effective_date date
+}
+
+Table remittance {
+  id uuid [pk]
+  user_id uuid [not null]
+  period_start date
+  period_end date
+  total_amount numeric(12,2) [default: 0]
+  status varchar [note: "REMITTED, UNREMITTED, FAILED, CANCELLED"]
+  created_at timestamp
+  attempted_at timestamp
+  processed_at timestamp
+  external_reference varchar
+}
+
+Ref: "worklog.user_id" > "user.id"
+Ref: "time_segment.worklog_id" > "worklog.id"
+Ref: "adjustment.worklog_id" > "worklog.id"
+Ref: "adjustment.remittance_id" > "remittance.id"
+Ref: "remittance.user_id" > "user.id"
